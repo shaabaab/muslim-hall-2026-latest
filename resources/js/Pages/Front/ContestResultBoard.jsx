@@ -428,7 +428,7 @@ export default function ContestResultBoard() {
                         {/* participants whose entry came in without a contact
                             number cannot be reached for prize collection */}
                         <p className="notice">
-                            Participants who did not provide a phone number are
+                            Winners who did not provide a phone number are
                             kindly requested to contact{" "}
                             <a href="mailto:cgmstad@gmail.com">
                                 cgmstad@gmail.com
