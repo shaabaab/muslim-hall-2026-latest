@@ -425,6 +425,17 @@ export default function ContestResultBoard() {
                             .
                         </p>
 
+                        {/* participants whose entry came in without a contact
+                            number cannot be reached for prize collection */}
+                        <p className="notice">
+                            Participants who did not provide a phone number are
+                            kindly requested to contact{" "}
+                            <a href="mailto:cgmstad@gmail.com">
+                                cgmstad@gmail.com
+                            </a>{" "}
+                            with their name, phone number and email address.
+                        </p>
+
                         <Link
                             href={route("exhibition-details")}
                             className="back-link"
@@ -966,6 +977,28 @@ export default function ContestResultBoard() {
                 }
 
                 .result-page .closing a{color:var(--gold-light);}
+
+                /* the one thing on the page that has to be acted on, so it
+                   sits apart from the gold-and-parchment palette */
+                .result-page .notice{
+                    margin:clamp(16px,2.6vw,22px) auto 0;
+                    max-width:56ch;
+                    padding:clamp(12px,2vw,16px) clamp(14px,2.4vw,20px);
+                    border:1px solid rgba(255,255,255,.22);
+                    border-radius:4px;
+                    background:#9B1C1C;
+                    font-size:13px;
+                    line-height:1.7;
+                    font-weight:500;
+                    color:#fff;
+                }
+
+                .result-page .notice a{
+                    color:#fff;
+                    font-weight:700;
+                    text-decoration:underline;
+                    text-underline-offset:2px;
+                }
 
                 .result-page .back-link{
                     display:inline-block;
