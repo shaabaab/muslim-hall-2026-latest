@@ -28,7 +28,7 @@ jobs:
           script: |
             set -e
 
-            # 0. Deploy target. Kept in one place so every later step agrees.
+            # 0. Deploy target. Kept in one place so every later step agrees now.
             DEPLOY_DIR=/www/wwwroot/89.116.52.173
 
             # 1. Navigate to your live deployment directory
