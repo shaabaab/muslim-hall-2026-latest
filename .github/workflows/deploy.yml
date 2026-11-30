@@ -3,7 +3,7 @@ name: Deploy to Production VPS
 on:
   push:
     branches:
-      - main  
+      - main
 
 jobs:
   deploy:
@@ -20,10 +20,6 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_KEY }}
           port: ${{ secrets.SSH_PORT }}
-          # Abort the SSH script on the first failing command. Without this the
-          # script runs to completion and the job is graded on the exit code of
-          # the LAST command only, so a failed git pull or migration still
-          # reports a green tick.
           script_stop: true
           script: |
             set -e
@@ -36,12 +32,14 @@ jobs:
             chown -R root:root "$DEPLOY_DIR"
             git config --global --add safe.directory "$DEPLOY_DIR" || true
 
-            # 2. Load NVM if installed, otherwise fall back to system/aaPanel Node
+            # 2. Load NVM and enforce Node 20
             export NVM_DIR="$HOME/.nvm"
-            if [ -s "$NVM_DIR/nvm.sh" ]; then
-              . "$NVM_DIR/nvm.sh"
-              nvm use 20
+            if [ ! -s "$NVM_DIR/nvm.sh" ]; then
+              echo "ERROR: nvm not found at $NVM_DIR/nvm.sh"
+              exit 1
             fi
+            . "$NVM_DIR/nvm.sh"
+            nvm use 20
 
             # 3. Force working tree to match pushed commit
             git fetch origin ${{ github.ref_name }}
@@ -56,8 +54,8 @@ jobs:
             echo "Deploying commit $ACTUAL"
 
             # 4. Install PHP dependencies & run migrations
-            /www/server/php/83/bin/php /usr/bin/composer install --no-dev --optimize-autoloader --no-interaction
-            /www/server/php/83/bin/php artisan migrate --force
+            COMPOSER_ALLOW_SUPERUSER=1 /www/server/php/84/bin/php /usr/bin/composer install --no-dev --optimize-autoloader --no-interaction
+            /www/server/php/84/bin/php artisan migrate --force
 
             # 5. Build frontend assets
             npm install
@@ -65,4 +63,4 @@ jobs:
 
             # 6. Hand ownership back to aaPanel's web worker and clear caches
             chown -R www:www "$DEPLOY_DIR"
-            sudo -u www /www/server/php/83/bin/php artisan optimize:clear
+            sudo -u www /www/server/php/84/bin/php artisan optimize:clear
