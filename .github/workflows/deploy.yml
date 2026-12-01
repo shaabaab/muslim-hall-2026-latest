@@ -61,6 +61,6 @@ jobs:
             npm install
             npm run build
 
-            # 6. Hand ownership back to aaPanel's web worker and clear caches
+            # 6. Hand ownership back to aaPanel's web worker and clear caches now !
             chown -R www:www "$DEPLOY_DIR"
             sudo -u www /www/server/php/84/bin/php artisan optimize:clear
