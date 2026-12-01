@@ -28,7 +28,8 @@ jobs:
             DEPLOY_DIR=/www/wwwroot/31.97.189.126
             cd "$DEPLOY_DIR"
 
-            # 1. Assign ownership to root for git and build operations
+            # 1. Unlock aaPanel's .user.ini and assign ownership to root for git and build operations
+            chattr -i "$DEPLOY_DIR/public/.user.ini" 2>/dev/null || true
             chown -R root:root "$DEPLOY_DIR"
             git config --global --add safe.directory "$DEPLOY_DIR" || true
 
@@ -61,6 +62,7 @@ jobs:
             npm install
             npm run build
 
-            # 6. Hand ownership back to aaPanel's web worker and clear caches now..!
+            # 6. Hand ownership back to aaPanel's web worker, re-lock .user.ini, and clear caches now..!
             chown -R www:www "$DEPLOY_DIR"
+            chattr +i "$DEPLOY_DIR/public/.user.ini" 2>/dev/null || true
             sudo -u www /www/server/php/84/bin/php artisan optimize:clear
